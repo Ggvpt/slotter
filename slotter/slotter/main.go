@@ -150,30 +150,27 @@ func move(from, to string) {
 		fmt.Printf("Неверное время: %s\n", from)
 		return
 	}
-	if !validTime(to) {
-		fmt.Printf("Неверное время: %s\n", to)
+	fromIdx := find(from)
+	if fromIdx == -1 {
+		fmt.Printf("Слота %s нет\n", from)
 		return
 	}
-	client, ok := slots[from]
-	if !ok {
-		fmt.Printf("Слота %s нет \n", from)
+	if slots[fromIdx].Client == "" {
+		fmt.Printf("На %s никто не записан\n", from)
 		return
 	}
-	if client == "" {
-		fmt.Printf("На %s никто не записан \n", from)
-		return
-	}
-	targetClient, ok := slots[to]
-	if !ok {
+	toIdx := find(to)
+	if toIdx == -1 {
 		fmt.Printf("Слота %s нет\n", to)
 		return
 	}
-	if targetClient != "" {
+	if slots[toIdx].Client != "" {
 		fmt.Printf("Слот %s уже занят\n", to)
 		return
 	}
-	slots[to] = client
-	slots[from] = ""
+	client := slots[fromIdx].Client
+	slots[toIdx].Client = client
+	slots[fromIdx].Client = ""
 	fmt.Printf("Перенес на %s: %s (было %s)\n", to, client, from)
 }
 
