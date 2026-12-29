@@ -147,7 +147,9 @@ func cancel(t string) {
 }
 func move(from, to string) {
 	if !validTime(from) {
-		fmt.Printf("Неверное время: %s\n", from)
+		return
+	}
+	if !validTime(to) {
 		return
 	}
 	fromIdx := find(from)
@@ -173,7 +175,6 @@ func move(from, to string) {
 	slots[fromIdx].Client = ""
 	fmt.Printf("Перенес на %s: %s (было %s)\n", to, client, from)
 }
-
 func list() {
 	if len(slots) == 0 {
 		fmt.Println("Слотов пока нет ")
