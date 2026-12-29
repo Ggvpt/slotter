@@ -34,8 +34,18 @@ func main() {
 			var t, client string
 			fmt.Scan(&t, &client)
 			book(t, client)
+		case "cancel":
+			var t string
+			fmt.Scan(&t)
+			cancel(t)
+		case "move":
+			var from, to string
+			fmt.Scan(&from, &to)
+			move(from, to)
 		case "list":
 			list()
+		case "free":
+			free()
 		default:
 			fmt.Println("Нет такой команды: " + cmd)
 		}
